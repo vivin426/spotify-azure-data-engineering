@@ -1,0 +1,16 @@
+{
+	"name": "df-spotify-project-vivin",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "04463e9a-51b4-4a80-b23d-0377295bad9c",
+		"tenantId": "ecd4be71-72d4-4aa5-9347-713feedd2334"
+	}
+}
