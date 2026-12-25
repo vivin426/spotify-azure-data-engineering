@@ -1,0 +1,26 @@
+# Orchestration job: bronze -> silver (Auto Loader notebook), then silver -> gold (SDP pipeline).
+# Runs on serverless compute (no cluster defined).
+resources:
+  jobs:
+    spotify_medallion_job:
+      name: spotify_medallion_job
+      max_concurrent_runs: 1
+
+      # Daily at 06:00 UTC. Paused by default; set pause_status to UNPAUSED to enable.
+      # (Development mode keeps schedules paused regardless.)
+      schedule:
+        quartz_cron_expression: '0 0 6 * * ?'
+        timezone_id: UTC
+        pause_status: PAUSED
+
+      tasks:
+        - task_key: silver_dimensions
+          notebook_task:
+            notebook_path: ../src/silver/silver_Dimensions.ipynb
+
+        - task_key: gold_pipeline
+          depends_on:
+            - task_key: silver_dimensions
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.spotify_gold_pipeline.id}
+            full_refresh: false

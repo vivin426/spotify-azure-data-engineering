@@ -1,0 +1,16 @@
+# Gold layer: Lakeflow Spark Declarative Pipeline that builds the gold star schema
+# (SCD Type 2 dims: dimuser, dimartist, dimtrack; SCD Type 1: dimdate, factstream)
+# from the silver tables.
+resources:
+  pipelines:
+    spotify_gold_pipeline:
+      name: spotify_gold_pipeline
+      catalog: ${var.catalog}
+      schema: ${var.gold_schema}
+      serverless: true
+      channel: CURRENT
+      continuous: false
+      root_path: ../src/gold/dlt
+      libraries:
+        - glob:
+            include: ../src/gold/dlt/transformations/**

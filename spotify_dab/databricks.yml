@@ -1,0 +1,35 @@
+# Declarative Automation Bundle for the Spotify Azure medallion project
+# (bronze -> silver -> gold on spotifycat in Unity Catalog).
+bundle:
+  name: spotify_dab
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Unity Catalog catalog for silver and gold tables
+    default: spotifycat
+  gold_schema:
+    description: Schema for gold tables (SDP pipeline target)
+    default: gold
+
+targets:
+  dev:
+    # Development mode prefixes deployed resources with [dev <user>] and pauses schedules.
+    mode: development
+    default: true
+    variables:
+      catalog: spotifycat
+      gold_schema: gold
+
+  prod:
+    mode: production
+    workspace:
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: spotifycat
+      gold_schema: gold
+    permissions:
+      - user_name: ${workspace.current_user.userName}
+        level: CAN_MANAGE
