@@ -1,1 +1,0 @@
-# spotify-azure-data-engineering
